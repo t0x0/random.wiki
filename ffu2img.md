@@ -1,12 +1,12 @@
 [ffu2img](https://github.com/t0x0/random/blob/master/ffu2img.py) is a simple python script that converts Microsoft's FFU format to the standardized raw img format. IMG files are what you get from dd, while FFU involves a bunch of validation, verification, signing and even a form of deduplication. The Raspberry Pi 2 Windows 10 images don't use the deduplication features, or this would have been much more annoying to write. I'm skipping all the block management features of the format, and just outputting the raw blocks.
 
 Use by downloading the FFU image and running  
-python ffu2img.py Flash.FFU  
+\>python ffu2img.py Flash.FFU  
 or  
-python ffu2img.py Flash.FFU RPi.IMG  
+\>python ffu2img.py Flash.FFU RPi.IMG  
 
-The first example will output Flash.IMG, while the second will output RPi.IMG which you can write to your device of choice using dd. I have not been able to test on an actual Pi2, but I can mount the file, and it shows FAT fs, so it should work. Good luck.
+The first example will output Flash.IMG, while the second will output RPi.IMG. You can write the file to your device of choice using dd. I have not been able to test on an actual Pi2, but I can mount the file, and it shows FAT fs, so it should work. Good luck.
 
-FFU documentation is available here:
-https://msdn.microsoft.com/en-us/library/windows/hardware/dn757539(v=vs.85).aspx
+FFU documentation is available here:  
+https://msdn.microsoft.com/en-us/library/windows/hardware/dn757539(v=vs.85).aspx  
 https://msdn.microsoft.com/en-us/library/windows/hardware/dn938355(v=vs.85).aspx
