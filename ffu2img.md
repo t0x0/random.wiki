@@ -5,7 +5,9 @@ Use by downloading the FFU image and running
 or  
 \>python ffu2img.py Flash.FFU RPi.IMG  
 
-The first example will output Flash.IMG, while the second will output RPi.IMG. You can write the file to your device of choice using dd. I have not been able to test on an actual Pi2, but I can mount the file, and it shows FAT fs, so it should work. Good luck.
+The first example will output Flash.IMG, while the second will output RPi.IMG. You can write the file to your device of choice using dd. I have not been able to test on an actual Pi2, but I can mount the file, and it shows FAT fs, so it should work. Please test and report your results, if possible.  
+
+Good luck.
 
 FFU documentation is available here:  
 https://msdn.microsoft.com/en-us/library/windows/hardware/dn757539(v=vs.85).aspx  
