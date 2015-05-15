@@ -11,7 +11,7 @@ The first example will output Flash.IMG, while the second will output RPi.IMG. Y
 
 Logs will be written to ffu2img.log on every run. They will overwrite any existing file of that name.
 
-Interesting bit of info - the Raspberry Pi 2 Windows 10 image doesn't have hardly any MBR, since the Pi2 uses an internal bootloader. No need for boot code.
+Interesting bit of info - the image doesn't have hardly any MBR, since the Pi2 uses an internal bootloader. No need for boot code.
 
 FFU documentation is available here:  
 https://msdn.microsoft.com/en-us/library/windows/hardware/dn757539(v=vs.85).aspx  
