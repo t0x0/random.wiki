@@ -15,4 +15,8 @@ Interesting bit of info - the image doesn't have hardly any MBR, since the Pi2 u
 
 FFU documentation is available here:  
 https://msdn.microsoft.com/en-us/library/windows/hardware/dn757539(v=vs.85).aspx  
-https://msdn.microsoft.com/en-us/library/windows/hardware/dn938355(v=vs.85).aspx
+https://msdn.microsoft.com/en-us/library/windows/hardware/dn938355(v=vs.85).aspx  
+
+The documentation kinda sucks...and it's prerelease, so they'll probably be changing it at some point. Which is weird, since FFU has been around since Windows Phone 7 from what I found on Windows Phone forums. If you want more FFU tools, look there...IMGMount came in handy, it creates a VHD from an FFU and mounts it.
+
+We decode the first two parts of the FFU mostly so we can know how many bytes to seek to skip them. We do, however, use the chunk size. The part of the FFU file we care about is the third 'section', the store. It contains a header that details info about the store, validation entries and block entries. The validation entries are (surprisingly) used to validate the blocks, specifically during partial updates. I'm ignoring them entirely. The block entries tell you how to write out the blocks, which are in the final section of the FFU file, the payload. All we care about in the block entries in the RPi FFU is the destination address - as you iterate through the 128kb block chunks, you write them out to the destination supplied in the block entry. The destination isn't necessarily linear, it jumps around a bit, which is part of how you can inflate a 800MB file to 8GB. I'm pretty sure my unpack of the block entry structure is wrong, hopefully because the doc is wrong but more likely just cause I screwed up. I'll fix it eventually, probably after I get my hands on another FFU file to compare.
