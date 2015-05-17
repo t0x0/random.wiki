@@ -1,5 +1,7 @@
 [ffu2img](https://github.com/t0x0/random/blob/master/ffu2img.py) is a simple python script that converts Microsoft's FFU format to the standardized raw img format. IMG files are what you get from dd - just raw sectors. FFU involves a bunch of validation, verification, signing, sparse file expansion and apparently has deduplication features, although I haven't dug in and figured that out entirely. It was originally designed for imaging embedded devices like phones, but it seems that it will be available for all Windows devices now.  
 
+Not written for Python 3. Tested with Python 2.7.9.
+
 I naively thought I could get away with ignoring the block destination information supplied in the FFU and just outputting the raw sectors in the order that they exist in the FFU, but that did not work out. Even after adding in the block management, the output file didn't look right. Finally got it sorted today, and it looks to be working. I compared it to a disk image created with DISM/ImgMount, and it matches now.  
 
 Use by downloading the FFU image and running  
